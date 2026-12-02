@@ -1,0 +1,2 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_transporte_bus_user,transporte.bus.user,model_transporte_bus,base.group_user,1,1,1,1
