@@ -1,0 +1,66 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <!-- ① Vista de lista: cómo se ve la tabla de equipos -->
+    <record id="No_afecta" model="ir.ui.view">
+        <field name="name">es.interno</field>
+        <field name="model">transporte.chofer</field>
+        <field name="arch" type="xml">
+            <list string="Chofer">
+                <field name="name"/>
+                <field name="codigo"/>
+            </list>
+        </field>
+    </record>
+
+    <!-- ② Vista de formulario: cómo se ve la ficha de un equipo -->
+    <record id="es_interno" model="ir.ui.view">
+        <field name="name">no.afecta</field>
+        <field name="model">transporte.chofer</field>
+        <field name="arch" type="xml">
+            <form string="Equipo">
+                <sheet>
+                    <div class="oe_title">
+                        <label for="name"/>
+                        <h1>
+                            <field name="name"/>
+                        </h1>
+                    </div>
+                    <group>
+                        <group>
+                            <field name="codigo" placeholder="EQ-0001"/>
+                        </group>
+                        <group>
+                            <field name="tipo_bus"/>
+                            <field name="estado"/>
+                        </group>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <!-- ③ Acción: qué modelo abrir y con qué vistas.
+         El menú ④ la referencia por este id. -->
+    <record id="action_transporte_chofer" model="ir.actions.act_window">
+        <field name="name">Chofer</field>
+        <field name="res_model">transporte.chofer</field>
+        <field name="view_mode">list,form</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">
+                Tus conductores de confianza
+            </p>
+            <p>
+                Reguistra a tus conductores
+            </p>
+        </field>
+    </record>
+
+    <!-- ④b Menú hoja: parent → ④a,  action → ③ -->
+    <menuitem id="menu_chofer_dos"
+              name="Chofer"
+              parent="menu_buses_root"
+              action="action_transporte_chofer"
+              sequence="10"/>
+
+</odoo>

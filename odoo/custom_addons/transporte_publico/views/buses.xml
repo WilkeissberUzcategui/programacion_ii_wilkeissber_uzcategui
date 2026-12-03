@@ -1,0 +1,75 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <!-- ① Vista de lista: cómo se ve la tabla de equipos -->
+    <record id="equipo_prestamos_equipo_view_list" model="ir.ui.view">
+        <field name="name">equipo.prestamos.equipo.view.list</field>
+        <field name="model">transporte.bus</field>
+        <field name="arch" type="xml">
+            <list string="Buses">
+                <field name="name"/>
+                <field name="placa"/>
+                <field name="tipo_bus"/>
+            </list>
+        </field>
+    </record>
+
+    <!-- ② Vista de formulario: cómo se ve la ficha de un equipo -->
+    <record id="equipo_prestamos_equipo_view_form" model="ir.ui.view">
+        <field name="name">equipo.prestamos.equipo.view.form</field>
+        <field name="model">transporte.bus</field>
+        <field name="arch" type="xml">
+            <form string="Buses">
+                <sheet>
+                    <div class="oe_title">
+                        <label for="name"/>
+                        <h1>
+                            <field name="name" placeholder="Ej. Laptop Dell Latitude 5440"/>
+                        </h1>
+                    </div>
+                    <group>
+                        <group>
+                            <field name="placa" placeholder="ABCD-01"/>
+                        </group>
+                        <group>
+                            <field name="capacidad"/>
+                            <field name="tipo_bus"/>
+                            <field name="estado"/>
+                        </group>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <!-- ③ Acción: qué modelo abrir y con qué vistas.
+         El menú ④ la referencia por este id. -->
+    <record id="action_buses" model="ir.actions.act_window">
+        <field name="name">Buses</field>
+        <field name="res_model">transporte.bus</field>
+        <field name="view_mode">list,form</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">
+                Reguistrar tu primer bus
+            </p>
+            <p>
+                Para tener tu ruta y guardarla
+            </p>
+        </field>
+    </record>
+
+    <!-- ④a Menú raíz: sin action, solo agrupa.
+          Desaparece de la barra si se queda sin hijos. -->
+    <menuitem id="menu_buses_root"
+              name="Reguistro de buses"
+              groups="base.group_user"
+              sequence="10"/>
+
+    <!-- ④b Menú hoja: parent → ④a,  action → ③ -->
+    <menuitem id="menu_buses_buses"
+              name="Buses"
+              parent="menu_buses_root"
+              action="action_buses"
+              sequence="10"/>
+
+</odoo>
