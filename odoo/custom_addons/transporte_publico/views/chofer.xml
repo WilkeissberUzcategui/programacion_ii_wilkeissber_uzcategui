@@ -33,6 +33,7 @@
                         <group>
                             <field name="tipo_bus"/>
                             <field name="estado"/>
+                            <field name="ruta_ids" widget="many2many_tags"/>
                         </group>
                     </group>
                 </sheet>

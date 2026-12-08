@@ -1,3 +1,7 @@
 id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+
 access_transporte_bus,transporte.bus,model_transporte_bus,base.group_user,1,1,1,1
+
 access_transporte_chofer,transporte.chofer,model_transporte_chofer,base.group_user,1,1,1,1
+
+access_transporte_ruta,transporte.ruta,model_transporte_ruta,base.group_user,1,1,1,1

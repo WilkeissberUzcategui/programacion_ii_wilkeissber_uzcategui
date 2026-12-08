@@ -26,6 +26,8 @@ Long description of module's purpose
         'views/templates.xml',
         'views/buses.xml',
         'views/chofer.xml',
+        'views/ruta.xml',
+
 
     ],
     # only loaded in demonstration mode
