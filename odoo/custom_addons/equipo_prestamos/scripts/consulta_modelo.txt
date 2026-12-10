@@ -204,3 +204,69 @@ def dominio_equipos(categoria=None, solo_disponible=False):
     if solo_disponible:
         filtro.append(('estado', '=', 'disponible'))
     return env['equipo.prestamos.equipo'].search(filtro)
+
+
+
+
+
+
+Etiqueta.create([{'name':'Equipo de oficina', 'codigo':'eq011', 'descripcion':'descripcion de equipos de oficina'}, {'name':'Mesas de oficina', 'codigo':'mesas', 'descripcion':'mesas para la UTE'}])
+equipo.prestamos.etiqueta(4, 5)
+
+env.cr.commit() # Se manda a la base d edatos para que salga la creacion
+
+env.cr.commit()
+
+name
+placa
+capacidad
+tipo_bus
+estado
+ruta_id
+
+Transporte.create([{'name':'Mitad del Mundo', 'placa':'ABC-0001', 'capacidad':10, 'tipo_bus':'urbano', 'estado':'disponible', 'ruta_id':1}])
+equipo.prestamos.etiqueta(4, 5)
+
+Transporte.create([{'name':'San Carlos', 'placa':'dfg-0002', 'capacidad':20, 'tipo_bus':'escolar', 'estado':'mantenimiento', 'ruta_id':1}])
+
+
+PAsajeros
+1. Formulario: Chofer (Primera imagen)
+
+    Nombre: Carlos Alberto Mendoza Ruiz
+
+    Código: CH-0001 (o siguiendo el formato sugerido: EQ-0001)
+
+    Tipo de bus: Bus Interprovincial / Urbano (según las opciones de tu lista)
+
+    Estado: Disponible
+
+    Rutas: Ruta Norte - Sur (o déjalo vacío si primero vas a crear la ruta)
+
+(Otros ejemplos de nombres: María Fernanda Torres, José Luis Paredes, Andrés Sebastián Gómez)
+2. Formulario: Buses (Segunda imagen)
+
+    Número de unidad / Nombre: Unidad 01 (o "Unidad 25 - Express")
+
+    Placa: PBA-4521 (formato estándar de placa en Ecuador, 3 letras y 4 números)
+
+    Capacidad de pasajeros: 42
+
+    Tipo de bus: Bus Urbano / Interprovincial / Ejecutivo
+
+    Estado: Disponible
+
+    Ruta: Quito - Guayaquil (o la ruta que crees en el siguiente paso)
+
+(Otros ejemplos de buses: Unidad 02 / Placa GTR-8890 / Capacidad 45)
+3. Formulario: Rutas (Tercera imagen)
+
+    Nombre de la ruta: Ruta Expresa Norte - Sur (o "Quito - Cuenca")
+
+    Origen: Terminal Terrestre Carcelén (o Quito)
+
+    Destino: Terminal Terrestre Quitumbe (o Cuenca)
+
+    Choferes: Carlos Alberto Mendoza Ruiz (seleccionar el creado en el paso 1)
+
+    Buses (Agregar una línea): Seleccionar Unidad 01 (PBA-4521)
