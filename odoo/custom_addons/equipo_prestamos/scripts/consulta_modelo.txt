@@ -1,8 +1,8 @@
-Etiquetas=env['equipo.prestamos.etiqueta']
+Consultar etiquetas
 
-etiquetas=Etiquetas.search([])
-
-etiquetas
+>>> Etiqueta = env['equipo.prestamos.etiqueta']
+>>> etiquetas = Etiqueta.search([])
+>>> etiquetas
 
 >>> etiquetas.ids
 [1, 3, 2]
@@ -11,47 +11,311 @@ etiquetas
 ['Clases', 'Esson', 'Navidad']
 
 
-Otro
->>> Equipo=env['equipo.prestamos.equipo']
->>> equipos=Equipo.search([])
+Consultar equipos
+
+>>> Equipo = env['equipo.prestamos.equipo']
+>>> equipos = Equipo.search([])
 >>> equipos
 equipo.prestamos.equipo(3, 1, 2)
 
-# Tamaño de un arreglo
+Tamaño de un arreglo (len)
 
 >>> len(prestamos)
->>> len()
->>> len()
 
-# filtar
+>>> len(equipos)
+3
+
+Filtrar registros (filtered)
 
 >>> equipos.filtered(lambda e: e.estado == 'disponible')
 equipo.prestamos.equipo(2,)
+
+Ordenar registros (sorted)
+
 >>> equipos.sorted('name', reverse=True)
 equipo.prestamos.equipo(2, 1, 3)
+
 >>> equipos.sorted(key=lambda e: (e.categoria, e.name))
 equipo.prestamos.equipo(3, 2, 1)
 
-Borrar cache de Shell
+Borrar caché de Shell
 
 >>> env.cr.rollback()
->>> env.invalidate_all() # Luego volver a montas los modelos y consultar en base de datos
+>>> env.invalidate_all()
 
-#  Recorrer un recordset
+# Luego volver a montar los modelos y consultar en la base de datos.
 
-Equipo=env['equipo.prestamos.equipos']
-equipos=Equipo.search([])
+Recorrer un recordset
+
+>>> Equipo = env['equipo.prestamos.equipo']
+>>> equipos = Equipo.search([])
 
 >>> for equipo in equipos:
 ...     print("Nombre del equipo: " + equipo.name)
 ...     if equipo.marca_id:
 ...         print("Marca: " + equipo.marca_id.name)
-... 
+...
+
+Recorrer préstamos
 
 >>> for prestamo in env['equipo.prestamos.prestamo'].browse(self.ids):
-...     print('prestamo equipo ' + prestamo.equipo_id.name)
+...     print('Prestamo equipo ' + prestamo.equipo_id.name)
+...
 
-#
+Consultar usuario actual
 
 >>> env.user.name
 'OdooBot'
+
+teoria de conjunto
+
+>>> a = Equipo.browse([1,2,3])
+>>> b = Equipo.browse([2,3,4])
+>>> a | b #Union
+equipo.prestamos.equipo(1, 2, 3, 4)
+
+>>> a & b # Interseccion
+equipo.prestamos.equipo(2, 3)
+
+>>> a - b # Diferencia
+equipo.prestamos.equipo(1,)
+
+contexto usuario
+>>> env.user.name
+'OdooBot'
+
+# Consulta de grupos de usuarios
+>>> env.ref('base.group_user')
+res.groups(1,)
+
+# Consulta d eocntexto
+>>> env.context
+{'lang': 'en_US', 'tz': 'Europe/Brussels', 'uid': 1}
+
+sudo - privilegios elevados
+env['equipo.prestamos.prestamo'].sudo().search_count([])
+1
+
+#Comsultas simploe y multiples
+
+>>> Equipo.search([('estado', '=', 'disponible')])
+equipo.prestamos.equipo(4, 2)
+
+>>> Equipo.search([('estado', '=', 'disponible'), ('name', '=', 'ASUS')])
+
+
+
+>>> for equipo in equipos:
+...     print("Equipo nombre:", equipo.name)
+...     print("Equipo codigo:", equipo.codigo)
+... 
+Equipo nombre: ASUS
+Equipo codigo: ABC-3
+Equipo nombre: IMPRESORA LASER
+Equipo codigo: SD-4586
+Equipo nombre: LAPTOP XYZ
+Equipo codigo: ABC
+Equipo nombre: MONITOR 24
+Equipo codigo: KR-4526
+Equipo nombre: NUEVA LAPTOP
+Equipo codigo: ABC1
+
+>>> for equipo in Equipo.search([], order='name', limit='4', offset=0):
+...     print('Nombre equipo :', equipo.name)
+... 
+Nombre equipo : ASUS
+Nombre equipo : IMPRESORA LASER
+Nombre equipo : LAPTOP XYZ
+Nombre equipo : MONITOR 24
+
+>>> contar_equipos = Equipo.search_count([])
+>>> print("canridad equipos", contar_equipos)
+canridad equipos 5
+
+>>> cantidad_equipo_disponible = Equipo.search([('estado', '=', 'disponible')])
+>>> print("cantidad de equipos disponibles:", cantidad_equipo_disponible)
+cantidad de equipos disponibles: equipo.prestamos.equipo(4, 2)
+
+>>> cantidad_equipo_mantenimiento = Equipo.search([('estado', '=', 'mantenimiento')])
+>>> print("cantidad de equipos en mantenimiento:", cantidad_equipo_mantenimiento)
+cantidad de equipos en mantenimiento: equipo.prestamos.equipo(1,)
+
+dominio de rango
+# SEr diferente
+
+>>> Equipo.search([('estado', '!=', 'disponible')])
+equipo.prestamos.equipo(3, 1, 5)
+
+>>> equipos = Equipo.search([('estado', 'in', ['disponible', 'mantenimiento'])])>>> equipos
+equipo.prestamos.equipo(4, 1, 2)
+>>> equipos = Equipo.search_count([('estado', 'in', ['disponible', 'mantenimiento'])])
+>>> equipos
+3
+
+>>> equipos = Equipo.search_count([('name', 'like', 'MONI')])
+>>> equipos
+1
+
+
+>>> equipos = Equipo.search_count([('name', 'ilike', 'MONI')])
+>>> equipos
+1
+
+>>> equipos = Equipo.search_count([('name', 'like', 'moni')])
+>>> equipos
+0
+
+>>> equipos = Equipo.search([('name', 'not in', ['disponible', 'manteimiento'])])
+>>> equipos
+equipo.prestamos.equipo(3, 4, 1, 5, 2)
+
+los demas not de lo de arriba
+
+>>> equipo=Equipo.search_count([('id', '>=', '3')])
+>>> equipo
+3
+>>> equipo=Equipo.search_count([('id', '=', '3')])
+>>> equipo
+1
+>>> equipo=Equipo.search_count([('id', '>', '3')])
+>>> equipo
+2
+>>> equipo=Equipo.search_count([('id', '<=', '3')])
+>>> equipo
+3
+>>> equipo=Equipo.search_count([('id', '<', '3')])
+>>> equipo
+2
+
+>>> equipos=Equipo.search(['|', ('estado', '=', 'disponible'), ('categoria', '=', 'impresora')])
+>>> equipos
+equipo.prestamos.equipo(3, 4, 2)
+
+>>> equipos=Equipo.search([('estado', '=', 'disponible'), '|', ('estado', '=', 'disponible'), ('categoria', '=', 'impresora')])
+>>> equipos
+equipo.prestamos.equipo(4, 2)
+
+filtro[]
+
+def dominio_equipos(categoria=None, solo_disponible=False):
+    filtro = []
+    if categoria:
+        filtro.append(('categoria', '=', categoria))
+    if solo_disponible:
+        filtro.append(('estado', '=', 'disponible'))
+    return env['equipo.prestamos.equipo'].search(filtro)
+
+
+
+
+
+
+Etiqueta.create([{'name':'Equipo de oficina', 'codigo':'eq011', 'descripcion':'descripcion de equipos de oficina'}, {'name':'Mesas de oficina', 'codigo':'mesas', 'descripcion':'mesas para la UTE'}])
+equipo.prestamos.etiqueta(4, 5)
+
+env.cr.commit() # Se manda a la base d edatos para que salga la creacion
+
+env.cr.commit()
+
+name
+placa
+capacidad
+tipo_bus
+estado
+ruta_id
+
+Transporte.create([{'name':'Mitad del Mundo', 'placa':'ABC-0001', 'capacidad':10, 'tipo_bus':'urbano', 'estado':'disponible', 'ruta_id':1}])
+equipo.prestamos.etiqueta(4, 5)
+
+Transporte.create([{'name':'San Carlos', 'placa':'dfg-0002', 'capacidad':20, 'tipo_bus':'escolar', 'estado':'mantenimiento', 'ruta_id':1}])
+
+
+PAsajeros
+1. Formulario: Chofer (Primera imagen)
+
+    Nombre: Carlos Alberto Mendoza Ruiz
+
+    Código: CH-0001 (o siguiendo el formato sugerido: EQ-0001)
+
+    Tipo de bus: Bus Interprovincial / Urbano (según las opciones de tu lista)
+
+    Estado: Disponible
+
+    Rutas: Ruta Norte - Sur (o déjalo vacío si primero vas a crear la ruta)
+
+(Otros ejemplos de nombres: María Fernanda Torres, José Luis Paredes, Andrés Sebastián Gómez)
+2. Formulario: Buses (Segunda imagen)
+
+    Número de unidad / Nombre: Unidad 01 (o "Unidad 25 - Express")
+
+    Placa: PBA-4521 (formato estándar de placa en Ecuador, 3 letras y 4 números)
+
+    Capacidad de pasajeros: 42
+
+    Tipo de bus: Bus Urbano / Interprovincial / Ejecutivo
+
+    Estado: Disponible
+
+    Ruta: Quito - Guayaquil (o la ruta que crees en el siguiente paso)
+
+(Otros ejemplos de buses: Unidad 02 / Placa GTR-8890 / Capacidad 45)
+3. Formulario: Rutas (Tercera imagen)
+
+    Nombre de la ruta: Ruta Expresa Norte - Sur (o "Quito - Cuenca")
+
+    Origen: Terminal Terrestre Carcelén (o Quito)
+
+    Destino: Terminal Terrestre Quitumbe (o Cuenca)
+
+    Choferes: Carlos Alberto Mendoza Ruiz (seleccionar el creado en el paso 1)
+
+    Buses (Agregar una línea): Seleccionar Unidad 01 (PBA-4521)
+
+
+    equipo.write({'name': 'LAPTOP XYZ', 'categoria':'otro', 'marca_id':2, 'estado':'mantenimiento'})
+
+
+Etiqueta.create([{'name':'Equipo de oficina', 'codigo':'eq011', 'descripcion':'descripcion de equipos de oficina'}, {'name':'Mesas de oficina', 'codigo':'mesas', 'descripcion':'mesas para la UTE'}])
+equipo.prestamos.etiqueta(4, 5)
+
+Solo
+equipo.write({'name': 'LAPTOP XYZ', 'categoria':'otro', 'marca_id':2, 'estado':'mantenimiento'})
+True
+
+Grupo
+Transporte.search([('tipo_bus', '=', 'urbano')]).write({'estado':'en_ruta'})
+True
+
+equipo.create({
+    'name':'Monitor SAMNSUM 55 PULGADAS', 
+    'codigo':'mon021',
+    'categoria':'otro',
+    'prestamo_ids':[
+        Command.create({'solicitante_id':1, 'fecha_prestamo': '2026-12-01'}),
+        Command.create({'solicitante_id':2, 'fecha_prestamo': '2026-12-12'})
+    ]})
+
+
+>>> env.cr.commit()
+>>> 
+>>> Etiqueta.browse(6).exists()
+equipo.prestamos.etiqueta()
+>>> Etiqueta.browse(1).exists()
+equipo.prestamos.etiqueta(1,)
+>>> etiqueta_para_eliminar=Etiqueta.browse(5)
+>>> etiqueta_para_eliminar.unlink()
+2026-12-10 21:45:53,736 36077 INFO odoo19_dev odoo.models.unlink: User #1 deleted equipo.prestamos.etiqueta records with IDs: [5] 
+True
+>>> env.cr.commit()
+>>> Equipo.search_read([('estado', '=', 'disponible')], ['name', 'codigo'])
+[{'id': 9, 'name': 'Monitor SAMNSUM 55 PULGADAS', 'codigo': 'mon021'}]
+>>> 
+
+
+
+Agrefaciones
+
+env['equipo.prestamo.prestamo]_read_group(domain=[], groudpby=['estado'], aggregates=['id:count'],)
+
+
+env['equipo.prestamos.equipo']._read_group(domain=[], groupby=['estado'], aggregates=['id:count'],)
