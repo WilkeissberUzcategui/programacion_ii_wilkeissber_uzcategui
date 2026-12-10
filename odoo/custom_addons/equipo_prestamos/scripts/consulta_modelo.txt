@@ -270,3 +270,52 @@ PAsajeros
     Choferes: Carlos Alberto Mendoza Ruiz (seleccionar el creado en el paso 1)
 
     Buses (Agregar una línea): Seleccionar Unidad 01 (PBA-4521)
+
+
+    equipo.write({'name': 'LAPTOP XYZ', 'categoria':'otro', 'marca_id':2, 'estado':'mantenimiento'})
+
+
+Etiqueta.create([{'name':'Equipo de oficina', 'codigo':'eq011', 'descripcion':'descripcion de equipos de oficina'}, {'name':'Mesas de oficina', 'codigo':'mesas', 'descripcion':'mesas para la UTE'}])
+equipo.prestamos.etiqueta(4, 5)
+
+Solo
+equipo.write({'name': 'LAPTOP XYZ', 'categoria':'otro', 'marca_id':2, 'estado':'mantenimiento'})
+True
+
+Grupo
+Transporte.search([('tipo_bus', '=', 'urbano')]).write({'estado':'en_ruta'})
+True
+
+equipo.create({
+    'name':'Monitor SAMNSUM 55 PULGADAS', 
+    'codigo':'mon021',
+    'categoria':'otro',
+    'prestamo_ids':[
+        Command.create({'solicitante_id':1, 'fecha_prestamo': '2026-12-01'}),
+        Command.create({'solicitante_id':2, 'fecha_prestamo': '2026-12-12'})
+    ]})
+
+
+>>> env.cr.commit()
+>>> 
+>>> Etiqueta.browse(6).exists()
+equipo.prestamos.etiqueta()
+>>> Etiqueta.browse(1).exists()
+equipo.prestamos.etiqueta(1,)
+>>> etiqueta_para_eliminar=Etiqueta.browse(5)
+>>> etiqueta_para_eliminar.unlink()
+2026-12-10 21:45:53,736 36077 INFO odoo19_dev odoo.models.unlink: User #1 deleted equipo.prestamos.etiqueta records with IDs: [5] 
+True
+>>> env.cr.commit()
+>>> Equipo.search_read([('estado', '=', 'disponible')], ['name', 'codigo'])
+[{'id': 9, 'name': 'Monitor SAMNSUM 55 PULGADAS', 'codigo': 'mon021'}]
+>>> 
+
+
+
+Agrefaciones
+
+env['equipo.prestamo.prestamo]_read_group(domain=[], groudpby=['estado'], aggregates=['id:count'],)
+
+
+env['equipo.prestamos.equipo']._read_group(domain=[], groupby=['estado'], aggregates=['id:count'],)
