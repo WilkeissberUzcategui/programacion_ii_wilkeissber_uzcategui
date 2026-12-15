@@ -52,3 +52,5 @@ class Prestamo(models.Model):
         default='activo',
         required=True,
     )
+
+    dias_atraso = fields.Integer(string='Días de atraso', default=0)

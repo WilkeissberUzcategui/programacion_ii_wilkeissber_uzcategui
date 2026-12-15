@@ -315,7 +315,39 @@ True
 
 Agrefaciones
 
-env['equipo.prestamo.prestamo]_read_group(domain=[], groudpby=['estado'], aggregates=['id:count'],)
+env['equipo.prestamo.prestamo']._read_group(
+    domain=[],
+    groupby=['estado'],
+    aggregates=['id:count'],
+)
+env['equipo.prestamos.equipo']._read_group(
+    domain=[],
+    groupby=['estado'],
+    aggregates=['id:count_distinct'],
+)
 
 
-env['equipo.prestamos.equipo']._read_group(domain=[], groupby=['estado'], aggregates=['id:count'],)
+
+Prestamo._read_group(
+    domain=[],
+    groupby=[],
+    aggregates=['dias_atraso:sum']   
+)
+
+Prestamo._read_group(
+    domain=[],
+    groupby=[],
+    aggregates=['dias_atraso:avg']
+)
+
+Prestamo._read_group(
+    domain=[],
+    groupby=[],
+    aggregates=['dias_atraso:min']
+)
+
+Prestamo._read_group(
+    domain=[],
+    groupby=[],
+    aggregates=['dias_atraso:max']
+)
