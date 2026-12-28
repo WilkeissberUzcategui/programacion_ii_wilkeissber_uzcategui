@@ -1,13 +1,11 @@
 {
-    'name': "tranporte_publico",
+    'name': "Transporte Público ",
 
-    'summary': "Short (1 phrase/line) summary of the module's purpose",
+    'summary': "Gestión de buses, choferes y rutas",
 
-    'description': """
-Long description of module's purpose
-    """,
+    'description': "Módulo para registrar buses, choferes y rutas de transporte público.",
 
-    'author': "My Company",
+    'author': "Wilkeissber Uzcategui",
     'website': "https://www.yourcompany.com",
 
     # Categories can be used to filter modules in modules listing
