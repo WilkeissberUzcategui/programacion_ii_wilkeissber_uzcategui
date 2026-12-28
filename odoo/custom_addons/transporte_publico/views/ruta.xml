@@ -1,5 +1,6 @@
 <odoo>
 
+    <!-- Vista de lista: tabla de rutas -->
     <record id="transporte_ruta_view_list" model="ir.ui.view">
         <field name="name">transporte.ruta.list</field>
         <field name="model">transporte.ruta</field>
@@ -8,45 +9,58 @@
                 <field name="name"/>
                 <field name="origen"/>
                 <field name="destino"/>
-                <field name="chofer_ids" widget="many2many_tags"/>
+                <field name="chofer_id" widget="many2many_tags"/>
+                <field name="total_buses"/>
+                <field name="capacidad_total"/>
             </list>
         </field>
     </record>
 
+    <!-- Vista de formulario: ficha de una ruta -->
     <record id="transporte_ruta_view_form" model="ir.ui.view">
         <field name="name">transporte.ruta.form</field>
         <field name="model">transporte.ruta</field>
         <field name="arch" type="xml">
             <form string="Ruta">
                 <sheet>
+                    <div class="oe_title">
+                        <label for="name"/>
+                        <h1>
+                            <field name="name" placeholder="Ej. Ruta Centro - Norte"/>
+                        </h1>
+                    </div>
                     <group>
-                        <field name="name"/>
-                        <field name="origen"/>
-                        <field name="destino"/>
-                        <field name="chofer_ids" widget="many2many_tags"/>
+                        <group string="Recorrido">
+                            <field name="origen"/>
+                            <field name="destino"/>
+                            <field name="chofer_id" widget="many2many_tags"/>
+                        </group>
+                        <group string="Resumen">
+                            <field name="total_buses"/>
+                            <field name="capacidad_total"/>
+                        </group>
                     </group>
-                    <notebook>
-                        <page string="Buses">
-                            <field name="bus_ids">
-                                <list>
-                                    <field name="name"/>
-                                    <field name="placa"/>
-                                    <field name="estado"/>
-                                </list>
-                            </field>
-                        </page>
-                    </notebook>
                 </sheet>
             </form>
         </field>
     </record>
 
+    <!-- Acción: abre las rutas en lista y formulario -->
     <record id="action_transporte_ruta" model="ir.actions.act_window">
         <field name="name">Rutas</field>
         <field name="res_model">transporte.ruta</field>
         <field name="view_mode">list,form</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">
+                Registra tu primera ruta
+            </p>
+            <p>
+                Luego podrás asignarle buses y choferes
+            </p>
+        </field>
     </record>
 
+    <!-- Submenú de rutas -->
     <menuitem id="menu_transporte_ruta"
               name="Rutas"
               parent="menu_buses_root"

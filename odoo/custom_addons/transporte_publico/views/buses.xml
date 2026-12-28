@@ -8,6 +8,7 @@
             <list string="Buses">
                 <field name="name"/>
                 <field name="placa"/>
+                <field name="capacidad"/>
                 <field name="tipo_bus"/>
                 <field name="ruta_id"/>
                 <field name="estado"/>
@@ -29,12 +30,12 @@
                         </h1>
                     </div>
                     <group>
-                        <group>
+                        <group string="Datos del bus">
                             <field name="placa" placeholder="ABC-1234"/>
                             <field name="capacidad"/>
-                        </group>
-                        <group>
                             <field name="tipo_bus"/>
+                        </group>
+                        <group string="Operación">
                             <field name="estado"/>
                             <field name="ruta_id"/>
                         </group>
@@ -61,7 +62,7 @@
 
     <!-- Menú principal -->
     <menuitem id="menu_buses_root"
-              name="Transporte público"
+              name="Transporte Público"
               groups="base.group_user"
               sequence="10"/>
 

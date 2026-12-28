@@ -1,39 +1,39 @@
-<?xml version="1.0" encoding="utf-8"?>
 <odoo>
 
-    <!-- ① Vista de lista: cómo se ve la tabla de equipos -->
-    <record id="No_afecta" model="ir.ui.view">
-        <field name="name">es.interno</field>
+    <!-- Vista de lista: tabla de choferes -->
+    <record id="transporte_chofer_view_list" model="ir.ui.view">
+        <field name="name">transporte.chofer.list</field>
         <field name="model">transporte.chofer</field>
         <field name="arch" type="xml">
-            <list string="Chofer">
+            <list string="Choferes">
                 <field name="name"/>
                 <field name="codigo"/>
+                <field name="ruta_id" widget="many2many_tags"/>
+                <field name="estado"/>
             </list>
         </field>
     </record>
 
-    <!-- ② Vista de formulario: cómo se ve la ficha de un equipo -->
-    <record id="es_interno" model="ir.ui.view">
-        <field name="name">no.afecta</field>
+    <!-- Vista de formulario: ficha de un chofer -->
+    <record id="transporte_chofer_view_form" model="ir.ui.view">
+        <field name="name">transporte.chofer.form</field>
         <field name="model">transporte.chofer</field>
         <field name="arch" type="xml">
-            <form string="Equipo">
+            <form string="Chofer">
                 <sheet>
                     <div class="oe_title">
                         <label for="name"/>
                         <h1>
-                            <field name="name"/>
+                            <field name="name" placeholder="Ej. Juan Pérez"/>
                         </h1>
                     </div>
                     <group>
-                        <group>
-                            <field name="codigo" placeholder="EQ-0001"/>
+                        <group string="Datos del chofer">
+                            <field name="codigo" placeholder="CH-0001"/>
                         </group>
-                        <group>
-                            <field name="tipo_bus"/>
+                        <group string="Operación">
                             <field name="estado"/>
-                            <field name="ruta_ids" widget="many2many_tags"/>
+                            <field name="ruta_id" widget="many2many_tags"/>
                         </group>
                     </group>
                 </sheet>
@@ -41,27 +41,26 @@
         </field>
     </record>
 
-    <!-- ③ Acción: qué modelo abrir y con qué vistas.
-         El menú ④ la referencia por este id. -->
+    <!-- Acción: abre los choferes en lista y formulario -->
     <record id="action_transporte_chofer" model="ir.actions.act_window">
-        <field name="name">Chofer</field>
+        <field name="name">Choferes</field>
         <field name="res_model">transporte.chofer</field>
         <field name="view_mode">list,form</field>
         <field name="help" type="html">
             <p class="o_view_nocontent_smiling_face">
-                Tus conductores de confianza
+                Registra tu primer chofer
             </p>
             <p>
-                Reguistra a tus conductores
+                Luego podrás asignarle rutas
             </p>
         </field>
     </record>
 
-    <!-- ④b Menú hoja: parent → ④a,  action → ③ -->
+    <!-- Submenú de choferes -->
     <menuitem id="menu_chofer_dos"
-              name="Chofer"
+              name="Choferes"
               parent="menu_buses_root"
               action="action_transporte_chofer"
-              sequence="10"/>
+              sequence="15"/>
 
 </odoo>
